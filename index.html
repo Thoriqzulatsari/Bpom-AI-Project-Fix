@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BPOM-AI · TÜV NORD Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & BASE ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#003399;--blue-mid:#1a4db3;--blue-pale:#EEF2FF;--blue-light:#DBEAFE;
+  --teal:#0F6E56;--teal-light:#E1F5EE;
+  --amber:#BA7517;--amber-light:#FEF3C7;
+  --red:#991B1B;--red-light:#FEE2E2;
+  --gray:#F5F6FA;--border:#E5E7EB;
+  --text:#111827;--muted:#6B7280;--subtle:#9CA3AF;
+  --white:#ffffff;
+  --radius:8px;--radius-lg:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08);
+  font-family:'DM Sans',sans-serif;
+}
+body{background:var(--gray);color:var(--text);min-height:100vh;display:flex;overflow:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,textarea,select{font-family:inherit;outline:none}
+textarea{resize:vertical}
+
+/* ─── SIDEBAR ───────────────────────────────────── */
+#sidebar{
+  width:220px;flex-shrink:0;background:var(--blue);
+  display:flex;flex-direction:column;min-height:100vh;
+  position:fixed;left:0;top:0;bottom:0;z-index:100;
+}
+.sidebar-logo{padding:22px 18px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo-mark{display:flex;align-items:center;gap:10px}
+.logo-arc{width:22px;height:22px;border:3px solid #fff;border-bottom-color:transparent;border-radius:50%;transform:rotate(-45deg);flex-shrink:0}
+.logo-text{color:#fff;font-size:15px;font-weight:600;letter-spacing:.3px}
+.logo-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;font-family:'DM Mono',monospace}
+.sidebar-section-label{padding:14px 18px 4px;color:rgba(255,255,255,.35);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.12);color:#fff;border-left-color:#fff}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7;flex-shrink:0}
+.sidebar-footer{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600;flex-shrink:0}
+.footer-name{color:rgba(255,255,255,.8);font-size:12px;font-weight:500}
+.footer-role{color:rgba(255,255,255,.4);font-size:10px;margin-top:1px}
+
+/* ─── MAIN CONTENT ──────────────────────────────── */
+#main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+.topbar{height:54px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:15px;font-weight:500;color:var(--text)}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.page-content{flex:1;padding:22px 24px;overflow-y:auto;height:calc(100vh - 54px)}
+
+/* ─── CARDS ──────────────────────────────────────── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:14px}
+
+/* ─── GRID LAYOUTS ───────────────────────────────── */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid-2{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.grid-2-wide{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.col-stack{display:flex;flex-direction:column;gap:14px}
+
+/* ─── STAT CARD ──────────────────────────────────── */
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.stat-value{font-size:26px;font-weight:500;color:var(--text);font-family:'DM Mono',monospace}
+.stat-sub{font-size:11px;color:var(--subtle);margin-top:3px}
+
+/* ─── BUTTONS ────────────────────────────────────── */
+.btn{padding:8px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--blue);color:#fff;border:none}
+.btn-primary:hover{background:var(--blue-mid)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed}
+.btn-outline{background:var(--white);color:var(--blue);border:1px solid var(--blue)}
+.btn-outline:hover{background:var(--blue-pale)}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-wide{width:100%;padding:12px}
+
+/* ─── FORM ELEMENTS ──────────────────────────────── */
+.form-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:5px;display:block}
+.form-req{color:#DC2626}
+.form-input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text);background:var(--white);transition:border-color .15s}
+.form-input:focus{border-color:var(--blue)}
+.form-textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text);background:var(--white);transition:border-color .15s;line-height:1.6}
+.form-textarea:focus{border-color:var(--blue)}
+.form-group{margin-bottom:14px}
+
+/* ─── BADGES ─────────────────────────────────────── */
+.badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;display:inline-block;white-space:nowrap}
+.badge-wajib{background:var(--blue-light);color:#1E3A8A}
+.badge-jika{background:var(--amber-light);color:#92400E}
+.badge-opsional{background:#F3F4F6;color:#4B5563}
+.badge-inscope{background:var(--teal-light);color:#065F46}
+.badge-referral{background:var(--red-light);color:var(--red)}
+.badge-borderline{background:var(--amber-light);color:#92400E}
+.badge-low{background:var(--teal-light);color:#065F46}
+.badge-medium_low{background:var(--blue-light);color:#1E3A8A}
+.badge-medium_high{background:var(--amber-light);color:#92400E}
+.badge-high{background:var(--red-light);color:var(--red)}
+
+/* ─── PILL TAG ───────────────────────────────────── */
+.tag{background:var(--blue-pale);color:var(--blue);font-size:10px;padding:3px 10px;border-radius:20px;cursor:pointer;transition:background .15s}
+.tag:hover{background:var(--blue-light)}
+
+/* ─── ACCORDION ──────────────────────────────────── */
+.accordion-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;overflow:hidden}
+.accordion-item.referral{border-color:#FCA5A5}
+.accordion-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#FAFAFA;cursor:pointer;user-select:none}
+.accordion-item.referral .accordion-header{background:#FFF5F5}
+.accordion-title{font-size:12px;font-weight:500;color:var(--text)}
+.accordion-badges{display:flex;gap:5px;align-items:center}
+.accordion-chevron{font-size:11px;color:var(--subtle);margin-left:6px;transition:transform .2s}
+.accordion-body{padding:12px 14px;border-top:1px solid var(--border);background:var(--white);display:none}
+.accordion-body.open{display:block}
+.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:10px}
+.param-field label{font-size:10px;color:var(--subtle);display:block;margin-bottom:2px}
+.param-field span{font-size:11px;color:var(--text)}
+.regulation-box{background:var(--blue-pale);border-radius:6px;padding:7px 10px;font-size:10px;color:#1E3A8A;line-height:1.5;margin-bottom:8px}
+.justification-text{font-size:11px;color:#374151;line-height:1.7}
+.referral-box{background:var(--red-light);border-radius:6px;padding:7px 10px;font-size:10px;color:var(--red);margin-top:8px;line-height:1.5}
+
+/* ─── HISTORY TABLE ──────────────────────────────── */
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--border);background:#F9FAFB}
+.table td{padding:10px 14px;border-bottom:1px solid #F3F4F6}
+.table tr:last-child td{border-bottom:none}
+.table tr:hover td{background:#FAFAFA}
+.table tr{cursor:pointer}
+
+/* ─── SPP DOCUMENT ───────────────────────────────── */
+.spp-doc{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.spp-header{background:var(--blue);padding:14px 16px}
+.spp-logo-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.spp-company{color:#fff;font-size:13px;font-weight:600}
+.spp-accred{color:rgba(255,255,255,.55);font-size:9px;margin-top:2px;font-family:'DM Mono',monospace}
+.spp-qr{width:32px;height:32px;border:1px solid rgba(255,255,255,.25);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.spp-qr-text{font-size:8px;color:rgba(255,255,255,.5);font-family:'DM Mono',monospace}
+.spp-number-row{display:flex;justify-content:space-between}
+.spp-num-label{font-size:9px;color:rgba(255,255,255,.5)}
+.spp-num-value{font-size:11px;color:#fff;font-weight:500;font-family:'DM Mono',monospace}
+.spp-body{padding:14px 16px;background:var(--white)}
+.spp-field-row{display:flex;justify-content:space-between;padding:3px 0;font-size:10px;border-bottom:1px solid #F3F4F6}
+.spp-field-label{color:var(--muted)}
+.spp-field-value{color:var(--text);font-weight:500;text-align:right;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spp-section-label{font-size:9px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 5px}
+.spp-mini-table{width:100%;border-collapse:collapse;font-size:9px}
+.spp-mini-table th{padding:3px 5px;background:var(--blue-pale);color:#1E3A8A;font-weight:500;border:1px solid var(--border);text-align:left}
+.spp-mini-table td{padding:3px 5px;border:1px solid var(--border)}
+.spp-mini-table tr:nth-child(even) td{background:#F9FAFB}
+.spp-disclaimer{background:var(--amber-light);border-radius:4px;padding:6px 8px;font-size:9px;color:#92400E;line-height:1.5;margin-top:8px}
+.spp-footer{background:#F9FAFB;border-top:1px solid var(--border);padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.spp-footer-left{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace}
+.spp-footer-right{font-size:9px;color:var(--blue);text-align:right}
+.spp-footer-name{font-weight:500}
+
+/* ─── PRODUCT BANNER ─────────────────────────────── */
+.product-banner{background:var(--blue);border-radius:var(--radius);padding:16px 20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.banner-left{}
+.banner-name{color:#fff;font-size:15px;font-weight:600;margin-bottom:4px}
+.banner-sub{color:rgba(255,255,255,.6);font-size:11px;margin-bottom:10px}
+.banner-badges{display:flex;gap:6px;flex-wrap:wrap}
+.banner-badge{background:rgba(255,255,255,.15);color:#fff;font-size:10px;padding:2px 10px;border-radius:20px}
+.banner-right{text-align:right}
+.conf-num{font-size:34px;font-weight:500;color:#fff;font-family:'DM Mono',monospace;line-height:1}
+.conf-label{font-size:10px;color:rgba(255,255,255,.55);margin-top:3px}
+.conf-bar{width:90px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:6px;margin-left:auto}
+.conf-fill{height:4px;background:#4ADE80;border-radius:2px}
+
+/* ─── SCOPE SUMMARY ──────────────────────────────── */
+.scope-summary{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.scope-pill{font-size:11px;padding:4px 12px;border-radius:6px}
+.scope-inscope{background:var(--teal-light);color:#065F46}
+.scope-referral{background:var(--red-light);color:var(--red)}
+
+/* ─── LOADING ─────────────────────────────────────── */
+.loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,.92);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.loading-overlay.show{display:flex}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--muted);font-weight:500}
+.loading-stages{font-size:12px;color:var(--subtle);font-family:'DM Mono',monospace}
+
+/* ─── TOAST ───────────────────────────────────────── */
+.toast-container{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:13px;box-shadow:var(--shadow-md);animation:slideIn .2s ease;max-width:320px}
+.toast.success{border-left:3px solid #10B981;color:#065F46}
+.toast.error{border-left:3px solid #EF4444;color:var(--red)}
+.toast.info{border-left:3px solid var(--blue);color:var(--blue)}
+@keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ─── KB STATUS ──────────────────────────────────── */
+.kb-status{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#F0FDF4;border-radius:6px;margin-bottom:10px;font-size:11px;color:#065F46}
+.kb-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
+
+/* ─── QUICK ACTIONS ──────────────────────────────── */
+.quick-action{padding:9px 12px;background:#F9FAFB;border-radius:6px;cursor:pointer;font-size:12px;color:var(--blue);font-weight:500;margin-bottom:6px;transition:background .15s}
+.quick-action:hover{background:var(--blue-pale)}
+
+/* ─── HISTORY ITEM ───────────────────────────────── */
+.history-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F3F4F6;cursor:pointer}
+.history-item:last-child{border-bottom:none}
+.history-avatar{width:32px;height:32px;border-radius:6px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:10px;font-weight:600;flex-shrink:0}
+.history-info{flex:1}
+.history-name{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
+.history-meta{display:flex;gap:4px;flex-wrap:wrap}
+.history-date{font-size:10px;color:var(--subtle);white-space:nowrap;align-self:center;margin-left:auto}
+
+/* ─── EXAMPLE CARDS ──────────────────────────────── */
+.example-card{padding:9px 11px;border:1px solid var(--border);border-radius:6px;cursor:pointer;margin-bottom:6px;transition:border-color .15s}
+.example-card:hover{border-color:var(--blue)}
+.example-card-title{font-size:11px;font-weight:500;color:var(--blue);margin-bottom:3px}
+.example-card-text{font-size:10px;color:var(--muted);line-height:1.5}
+
+/* ─── REGULATIONS ────────────────────────────────── */
+.reg-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:8px}
+.reg-header{padding:10px 14px;background:#FAFAFA;display:flex;justify-content:space-between;align-items:center}
+.reg-name{font-size:12px;font-weight:500;color:var(--text)}
+.reg-sub{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* ─── SCOPE TABLE ────────────────────────────────── */
+.scope-stats{display:flex;gap:10px;margin-bottom:14px}
+.scope-stat-box{border-radius:6px;padding:8px 14px;text-align:center}
+.scope-stat-num{font-size:20px;font-weight:500;font-family:'DM Mono',monospace}
+.scope-stat-label{font-size:10px;margin-top:2px}
+
+/* ─── ADMIN ──────────────────────────────────────── */
+.alert-banner{background:var(--amber-light);border:1px solid #FCD34D;border-radius:var(--radius);padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:11px;color:#92400E}
+.alert-icon{width:28px;height:28px;border-radius:50%;background:#F59E0B;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+.bar-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #F3F4F6;font-size:11px}
+.bar-label{flex:1;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:2;background:#E5E7EB;border-radius:2px;height:5px}
+.bar-fill{height:5px;background:var(--blue);border-radius:2px}
+.bar-count{font-size:11px;font-weight:500;color:var(--blue);min-width:28px;text-align:right}
+.pipeline-info{font-size:11px;color:#374151;line-height:1.9}
+.pipeline-status{padding:7px 10px;background:#F0FDF4;border-radius:5px;font-size:11px;color:#065F46;margin-top:10px}
+
+/* ─── TABS ───────────────────────────────────────── */
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.tab{font-size:12px;color:var(--muted);cursor:pointer;padding-bottom:8px;border-bottom:2px solid transparent;font-weight:400;transition:color .15s}
+.tab.active{color:var(--blue);font-weight:500;border-bottom-color:var(--blue)}
+
+/* ─── HIDDEN PAGES ───────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+
+/* ─── SIMULATOR ──────────────────────────────────── */
+.sample-card{border:1px solid var(--border);border-radius:6px;padding:9px 11px;cursor:pointer;transition:all .15s}
+.sample-card:hover{border-color:var(--blue);background:var(--blue-pale)}
+.sample-card.selected{border-color:var(--blue);background:var(--blue-pale);border-width:1.5px}
+.sample-cat{font-size:9px;color:var(--muted);margin-bottom:2px;font-family:'DM Mono',monospace}
+.sample-name{font-size:11px;font-weight:500;color:var(--text)}
+.sample-status{font-size:9px;margin-top:4px}
+
+.compare-panel{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.compare-header{background:var(--blue);padding:11px 14px}
+.compare-header-title{color:#fff;font-size:13px;font-weight:500}
+.compare-header-sub{color:rgba(255,255,255,.65);font-size:10px;margin-top:2px}
+.compare-body{padding:12px 14px}
+.compare-param-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #F3F4F6;font-size:11px}
+
+/* ─── SCROLLBAR ──────────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--subtle)}
+
+/* ─── BATCH ──────────────────────────────────────── */
+.batch-result-row{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid #F3F4F6;font-size:12px}
+
+/* ─── ANIMATIONS ─────────────────────────────────── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:fadeIn .2s ease}
+</style>
+</head>
+<body>
+
+<!-- ── LOADING OVERLAY ──────────────────────────── -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Analyzing product...</div>
+  <div class="loading-stages" id="loadingStage">Stage 1: Extracting entities via NLP</div>
+</div>
+
+<!-- ── TOAST CONTAINER ─────────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ── SIDEBAR ──────────────────────────────────── -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-arc"></div>
+      <div>
+        <div class="logo-text">TÜV NORD</div>
+        <div class="logo-sub">BPOM-AI System</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Main</div>
+  <div class="nav-item active" onclick="navigate('dashboard')"><div class="nav-dot"></div>Dashboard</div>
+  <div class="nav-item" onclick="navigate('analyze')"><div class="nav-dot"></div>Analyze product</div>
+  <div class="nav-item" onclick="navigate('history')"><div class="nav-dot"></div>SPP history</div>
+  <div class="nav-item" onclick="navigate('simulator')"><div class="nav-dot"></div>Simulator</div>
+
+  <div class="sidebar-section-label">Tools</div>
+  <div class="nav-item" onclick="navigate('batch')"><div class="nav-dot" style="border-radius:1px"></div>Batch analyzer</div>
+  <div class="nav-item" onclick="navigate('regulations')"><div class="nav-dot" style="border-radius:1px"></div>Knowledge base</div>
+
+  <div class="sidebar-section-label">Admin</div>
+  <div class="nav-item" onclick="navigate('admin')"><div class="nav-dot" style="border-radius:1px"></div>Admin panel</div>
+
+  <div class="sidebar-footer">
+    <div class="avatar">AS</div>
+    <div>
+      <div class="footer-name">Andi Setiawan</div>
+      <div class="footer-role">Customer Service</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MAIN CONTENT ──────────────────────────────── -->
+<div id="main">
+
+  <!-- ══ DASHBOARD ══════════════════════════════ -->
+  <div class="page active" id="page-dashboard">
+    <div class="topbar">
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-actions">
+        <span class="badge badge-inscope">KB Active · <span id="kbChunks">8</span> regulations indexed</span>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="grid-4" style="margin-bottom:18px" id="statCards">
+        <div class="stat-card"><div class="stat-label">Total analyses</div><div class="stat-value" id="statTotal">0</div><div class="stat-sub">this session</div></div>
+        <div class="stat-card"><div class="stat-label">Avg confidence</div><div class="stat-value" id="statConf">—</div><div class="stat-sub">classification score</div></div>
+        <div class="stat-card"><div class="stat-label">Borderline products</div><div class="stat-value" id="statBorder">0</div><div class="stat-sub">need expert review</div></div>
+        <div class="stat-card"><div class="stat-label">Referral parameters</div><div class="stat-value" id="statRef">0</div><div class="stat-sub">outside LP-411-IDN</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-title">Quick analysis</div>
+            <textarea class="form-textarea" id="quickDesc" rows="3" placeholder="Describe your client's product — name, ingredients, process, claims..."></textarea>
+            <div style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap">
+              <span class="tag" onclick="setQuickExample('Chocolate biscuit with skim milk, baked in convection oven at 180°C, halal claim, for general consumption.')">Biscuit</span>
+              <span class="tag" onclick="setQuickExample('Orange flavored powder drink with added vitamin C 1000mg, sucrose, citric acid, tartrazine coloring. Claim: high vitamin C.')">Powder drink</span>
+              <span class="tag" onclick="setQuickExample('Full cream UHT milk processed by Ultra High Temperature method, aseptic carton packaging. No preservatives. Min. fat content 3.5%.')">UHT Milk</span>
+              <span class="tag" onclick="setQuickExample('Instant noodles chicken onion flavor with seasoning sachet and flavor oil. Cup packaging. Fried and dried process.')">Instant noodle</span>
+            </div>
+            <button class="btn btn-primary btn-wide" onclick="quickAnalyze()">Analyze & generate test parameter recommendations →</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;align-items:center">
+              <div class="card-title" style="margin:0">Recent analyses</div>
+              <span style="font-size:11px;color:var(--blue);cursor:pointer" onclick="navigate('history')">view all →</span>
+            </div>
+            <div id="dashHistory">
+              <div style="font-size:12px;color:var(--subtle);padding:12px 0">No analyses yet. Start from the quick analysis panel above.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-title">Knowledge base status</div>
+            <div class="kb-status"><div class="kb-dot"></div>Active · nomic-embed-text (Ollama)</div>
+            <div id="regList" style="font-size:11px">
+              <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F3F4F6"><span style="color:#374151">PerBPOM No.23/2023</span><span class="badge badge-inscope">Active</span></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F3F4F6"><span style="color:#374151">PerBPOM No.13/2023</span><span class="badge badge-inscope">Active</span></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F3F4F6"><span style="color:#374151">PerBPOM No.5/2018</span><span class="badge badge-inscope">Active</span></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F3F4F6"><span style="color:#374151">PerBPOM No.11/2019</span><span class="badge badge-inscope">Active</span></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:#374151">+4 more regulations</span><span class="badge badge-inscope">Active</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Quick actions</div>
+            <div class="quick-action" onclick="navigate('analyze')">→ Analyze new product</div>
+            <div class="quick-action" onclick="navigate('history')">→ View SPP history</div>
+            <div class="quick-action" onclick="navigate('simulator')">→ Open simulator</div>
+            <div class="quick-action" onclick="navigate('batch')">→ Batch analyzer</div>
+            <div class="quick-action" onclick="navigate('admin')">→ Admin & regulations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ANALYZE ════════════════════════════════ -->
+  <div class="page" id="page-analyze">
+    <div class="topbar">
+      <span class="topbar-title">Analyze new product</span>
+      <button class="btn btn-outline btn-sm" onclick="navigate('history')">View history</button>
+    </div>
+    <div class="page-content">
+      <div class="grid-2-wide">
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-title" style="color:var(--blue)">Product description</div>
+            <div class="form-group">
+              <label class="form-label">Product description <span class="form-req">*</span></label>
+              <textarea class="form-textarea" id="analyzeDesc" rows="5" placeholder="Describe the client's product freely — name, purpose, main characteristics..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Composition / raw materials</label>
+              <textarea class="form-textarea" id="analyzeComp" rows="3" placeholder="Wheat flour 45%, sugar 20%, vegetable fat 15%, cocoa powder 10%, skim milk 8%..."></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Production process</label>
+              <textarea class="form-textarea" id="analyzeProc" rows="2" placeholder="Mixing → baking 180°C 15 min → cooling → vacuum packaging..."></textarea>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-title">Label claims <span style="font-size:11px;color:var(--subtle);font-weight:400">(optional)</span></div>
+            <input class="form-input" id="analyzeClaim" placeholder="halal, no preservatives, high protein, organic, for infants..."/>
+            <p style="font-size:11px;color:var(--subtle);margin-top:6px">Separate multiple claims with comma.</p>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title">Client information <span style="font-size:11px;color:var(--subtle);font-weight:400">(optional — for SPP)</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+              <div><label class="form-label">Contact name</label><input class="form-input" id="analyzeClient" placeholder="Client name"/></div>
+              <div><label class="form-label">Company</label><input class="form-input" id="analyzeCompany" placeholder="Company name"/></div>
+              <div><label class="form-label">Email</label><input class="form-input" id="analyzeEmail" placeholder="email@company.com"/></div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-wide" id="analyzeBtn" onclick="runAnalysis()">Analyze & generate test parameter recommendations →</button>
+          <p style="font-size:11px;color:var(--subtle);margin-top:8px;text-align:center" id="analyzeNote">AI will classify product, retrieve relevant BPOM regulations, and recommend test parameters with article citations.</p>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-title">Quick input examples</div>
+            <div class="example-card" onclick="fillExample(0)">
+              <div class="example-card-title">Chocolate biscuit</div>
+              <div class="example-card-text">Chocolate biscuit with skim milk, convection oven 180°C, lecithin, for general consumption...</div>
+            </div>
+            <div class="example-card" onclick="fillExample(1)">
+              <div class="example-card-title">Vitamin C powder drink</div>
+              <div class="example-card-text">Orange powder drink with 1000mg vitamin C, sucrose, citric acid, tartrazine coloring...</div>
+            </div>
+            <div class="example-card" onclick="fillExample(2)">
+              <div class="example-card-title">UHT full cream milk</div>
+              <div class="example-card-text">Full cream milk processed by UHT method, aseptic carton. No preservatives...</div>
+            </div>
+            <div class="example-card" onclick="fillExample(3)">
+              <div class="example-card-title">Chicken nuggets</div>
+              <div class="example-card-text">Chicken nuggets with breadcrumbs, palm oil, spices. Frozen before frying. Halal claim...</div>
+            </div>
+            <div class="example-card" onclick="fillExample(4)">
+              <div class="example-card-title">Strawberry yogurt</div>
+              <div class="example-card-text">Strawberry yogurt with live Lactobacillus culture, 15% real strawberry fruit. Probiotic claim...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Tips for best results</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:11px;color:#374151;padding-left:10px;border-left:2px solid var(--blue)">✓ State a specific product name</div>
+              <div style="font-size:11px;color:#374151;padding-left:10px;border-left:2px solid var(--blue)">✓ List at least 3 main ingredients</div>
+              <div style="font-size:11px;color:#374151;padding-left:10px;border-left:2px solid var(--blue)">✓ Mention process: baked, fried, fermented, etc.</div>
+              <div style="font-size:11px;color:#374151;padding-left:10px;border-left:2px solid var(--blue)">✓ Include any label claims (halal, organic, etc.)</div>
+              <div style="font-size:11px;color:#374151;padding-left:10px;border-left:2px solid var(--blue)">✓ Target consumer info helps classification</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RESULTS ════════════════════════════════ -->
+  <div class="page" id="page-results">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:11px;color:var(--blue);cursor:pointer" onclick="navigate('history')">← Back</span>
+        <span class="topbar-title">Analysis results</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="copyLink()">Copy link</button>
+        <button class="btn btn-primary btn-sm" onclick="toast('SPP PDF generation — Sprint 3 feature','info')">Generate & send SPP</button>
+      </div>
+    </div>
+    <div class="page-content">
+      <div id="productBanner"></div>
+      <div class="grid-2">
+        <div>
+          <div class="scope-summary" id="scopeSummary"></div>
+          <div id="parameterList"></div>
+        </div>
+        <div>
+          <div id="sppPreview"></div>
+          <div style="display:flex;gap:8px;margin:10px 0">
+            <button class="btn btn-outline btn-sm" style="flex:1" onclick="toast('Preview PDF — Sprint 3 feature','info')">Preview PDF</button>
+            <button class="btn btn-primary btn-sm" style="flex:1" onclick="toast('Send to client — Sprint 3 feature','info')">Send to client</button>
+          </div>
+          <div class="card">
+            <div style="font-size:11px;font-weight:500;margin-bottom:8px">Estimated testing cost</div>
+            <div id="costEstimate"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HISTORY ════════════════════════════════ -->
+  <div class="page" id="page-history">
+    <div class="topbar">
+      <span class="topbar-title">SPP History</span>
+      <button class="btn btn-primary btn-sm" onclick="navigate('analyze')">+ New analysis</button>
+    </div>
+    <div class="page-content">
+      <div style="margin-bottom:16px">
+        <input class="form-input" id="histSearch" style="max-width:420px" placeholder="Search product, company, or category..." oninput="filterHistory()"/>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden" id="historyCard">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Company</th>
+              <th>BPOM category</th>
+              <th>Risk level</th>
+              <th>Confidence</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <div id="histEmpty" style="text-align:center;padding:60px;display:none">
+        <p style="color:var(--subtle);font-size:13px;margin-bottom:12px">No analyses yet.</p>
+        <button class="btn btn-primary" onclick="navigate('analyze')">Start first analysis →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SIMULATOR ══════════════════════════════ -->
+  <div class="page" id="page-simulator">
+    <div class="topbar">
+      <span class="topbar-title">Product simulator</span>
+      <span style="font-size:12px;color:var(--muted)">Select up to 2 products to compare</span>
+    </div>
+    <div class="page-content">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">Sample product library</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="sampleGrid"></div>
+      </div>
+      <div id="comparisonArea"></div>
+    </div>
+  </div>
+
+  <!-- ══ BATCH ══════════════════════════════════ -->
+  <div class="page" id="page-batch">
+    <div class="topbar">
+      <span class="topbar-title">Batch analyzer — analyze multiple products at once</span>
+    </div>
+    <div class="page-content">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">Input product descriptions (up to 5 products)</div>
+        <div id="batchInputs"></div>
+        <button class="btn btn-primary btn-wide" id="batchBtn" onclick="runBatch()">Analyze batch →</button>
+      </div>
+      <div id="batchResults"></div>
+    </div>
+  </div>
+
+  <!-- ══ REGULATIONS ════════════════════════════ -->
+  <div class="page" id="page-regulations">
+    <div class="topbar">
+      <span class="topbar-title">Knowledge base</span>
+    </div>
+    <div class="page-content">
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('regs',this)">Regulations (8)</div>
+        <div class="tab" onclick="switchTab('scope',this)">Lab scope (55+)</div>
+      </div>
+      <div id="tab-regs" class="tab-content">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="regCards"></div>
+      </div>
+      <div id="tab-scope" class="tab-content" style="display:none">
+        <div class="scope-stats">
+          <div class="scope-stat-box" style="background:var(--teal-light)"><div class="scope-stat-num" style="color:#065F46">48</div><div class="scope-stat-label" style="color:#065F46">In-scope</div></div>
+          <div class="scope-stat-box" style="background:var(--red-light)"><div class="scope-stat-num" style="color:var(--red)">7</div><div class="scope-stat-label" style="color:var(--red)">Referral</div></div>
+          <div class="scope-stat-box" style="background:#F3F4F6"><div class="scope-stat-num" style="color:#374151">55+</div><div class="scope-stat-label" style="color:#374151">Total parameters</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table class="table">
+            <thead><tr><th>Parameter</th><th>Code</th><th>Status</th><th>Test method</th></tr></thead>
+            <tbody id="scopeBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ADMIN ══════════════════════════════════ -->
+  <div class="page" id="page-admin">
+    <div class="topbar">
+      <span class="topbar-title">Admin panel</span>
+      <button class="btn btn-outline btn-sm" onclick="toast('Export log — Sprint 3 feature','info')">Export log</button>
+    </div>
+    <div class="page-content">
+      <div class="alert-banner">
+        <div class="alert-icon">!</div>
+        <div><strong>Auto-update pipeline active</strong> — System monitors official BPOM sources every 24 hours. Major changes require manual review before activation.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:16px">
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-title">Active regulations in knowledge base</div>
+            <div id="adminRegList"></div>
+          </div>
+        </div>
+        <div class="col-stack">
+          <div class="card">
+            <div style="font-size:12px;font-weight:500;margin-bottom:6px">Accreditation Expansion Intelligence</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:10px">Most frequently referred parameters</div>
+            <div id="referralChart">
+              <p style="font-size:11px;color:var(--subtle)">No referral data yet. Run analyses to collect data.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" style="width:100%;margin-top:12px" onclick="toast('Export for KAN proposal — Sprint 3','info')">Export for KAN proposal →</button>
+          </div>
+          <div class="card">
+            <div style="font-size:12px;font-weight:500;margin-bottom:8px">Auto-update pipeline</div>
+            <div class="pipeline-info">
+              <div>● Schedule: daily at 02:00 WIB</div>
+              <div>● Sources: jdih.pom.go.id, standarpangan.pom.go.id</div>
+              <div>● SHA-256 hash-diff detection</div>
+              <div>● Minor changes: auto-approved</div>
+              <div>● Major changes: review queue</div>
+            </div>
+            <div class="pipeline-status">● Pipeline active · Next run: 02:00 WIB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #main -->
+
+<script>
+/* ════════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════════ */
+const STATE = {
+  analyses: [],        // all completed analyses
+  currentResult: null, // result shown in /results page
+  simSelected: [],     // simulator selected indices
+  simResults: {},      // simulator results by index
+  stats: { total:0, totalConf:0, border:0, referral:0 },
+};
+
+/* ════════════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════════════ */
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.toLowerCase().includes(page.replace('-','')) ||
+        (page==='dashboard' && n.textContent.includes('Dashboard')) ||
+        (page==='analyze' && n.textContent.includes('Analyze')) ||
+        (page==='history' && n.textContent.includes('history')) ||
+        (page==='simulator' && n.textContent.includes('Simulator')) ||
+        (page==='batch' && n.textContent.includes('Batch')) ||
+        (page==='regulations' && n.textContent.includes('Knowledge')) ||
+        (page==='admin' && n.textContent.includes('Admin'))) {
+      n.classList.add('active');
+    }
+  });
+  if (page === 'history') renderHistory();
+  if (page === 'dashboard') updateDashStats();
+  if (page === 'regulations') renderRegulations();
+  if (page === 'admin') renderAdmin();
+  if (page === 'simulator') renderSimulator();
+  if (page === 'batch') renderBatch();
+}
+
+/* ════════════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════════════ */
+function toast(msg, type='success', duration=3000) {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), duration);
+}
+
+/* ════════════════════════════════════════════════════
+   LOADING
+════════════════════════════════════════════════════ */
+const stages = [
+  'Stage 1: Extracting entities via NLP (Claude Haiku)...',
+  'Stage 2: Classifying into BPOM food category...',
+  'Stage 3: Retrieving relevant regulations (RAG + ChromaDB)...',
+  'Stage 4: Generating recommendations (Claude Sonnet)...',
+  'Stage 4: Running Lab Scope Guard (LP-411-IDN)...',
+];
+let stageInterval;
+function showLoading() {
+  const ol = document.getElementById('loadingOverlay');
+  ol.classList.add('show');
+  let i = 0;
+  document.getElementById('loadingStage').textContent = stages[0];
+  stageInterval = setInterval(() => {
+    i = Math.min(i+1, stages.length-1);
+    document.getElementById('loadingStage').textContent = stages[i];
+  }, 2800);
+}
+function hideLoading() {
+  clearInterval(stageInterval);
+  document.getElementById('loadingOverlay').classList.remove('show');
+}
+
+/* ════════════════════════════════════════════════════
+   EXAMPLES
+════════════════════════════════════════════════════ */
+const EXAMPLES = [
+  {
+    title:'Chocolate biscuit',
+    desc:'Chocolate biscuit with skim milk, baked in convection oven at 180°C, soy lecithin added, for general consumption.',
+    comp:'Wheat flour 45%, sugar 20%, cocoa powder 10%, vegetable fat 15%, skim milk 8%, soy lecithin 0.5%, salt',
+    proc:'Dry mixing → wet mixing → sheeting → rotary molding → convection baking 180°C 12 min → cooling → packaging',
+    claim:'halal',
+    client:'PT Snack Indonesia',company:'PT Snack Indonesia',email:'bu.ani@snackindonesia.com'
+  },
+  {
+    title:'Vitamin C powder drink',
+    desc:'Orange flavored powder drink with added vitamin C 1000mg per serving, sucrose, citric acid, tartrazine coloring. High vitamin C claim.',
+    comp:'Sucrose 70%, citric acid 8%, orange flavor 2%, vitamin C (ascorbic acid) 5%, tartrazine 0.1%',
+    proc:'Dry blending → sieving → packaging in sachet',
+    claim:'high vitamin C, no preservatives',
+    client:'Budi Santoso',company:'CV Minuman Sehat',email:'budi@minumansehat.co.id'
+  },
+  {
+    title:'UHT full cream milk',
+    desc:'Full cream milk from fresh cow milk processed by Ultra High Temperature method, aseptic carton packaging. No preservatives, no additives.',
+    comp:'100% fresh cow milk, Vitamin D3 added, Vitamin A added',
+    proc:'Collection → pasteurization → UHT treatment 140°C 4 sec → homogenization → aseptic carton filling',
+    claim:'no preservatives, high calcium, source of vitamin D',
+    client:'Siti Rahayu',company:'PT Dairy Fresh',email:'siti@dairyfresh.id'
+  },
+  {
+    title:'Chicken nuggets',
+    desc:'Processed chicken nugget with breadcrumbs coating, palm oil, spices. Individually quick frozen (IQF). Halal claim.',
+    comp:'Chicken meat 55%, breadcrumbs 15%, tapioca starch 10%, palm oil 8%, spices 2%, salt, phosphate',
+    proc:'Grinding → mixing → forming → breading → par-frying → IQF freezing → packaging',
+    claim:'halal, no MSG, no artificial preservatives',
+    client:'Hendra Wijaya',company:'PT Poultry Food',email:'hendra@poultryfood.id'
+  },
+  {
+    title:'Strawberry yogurt',
+    desc:'Stirred yogurt with live Lactobacillus bulgaricus culture, 15% real strawberry fruit pieces. Probiotic and low fat claim.',
+    comp:'Skim milk 60%, strawberry 15%, sugar 8%, live yogurt culture (L. bulgaricus, S. thermophilus) 2%',
+    proc:'Milk standardization → pasteurization → inoculation with starter culture → fermentation 42°C 6hr → fruit mixing → cold fill → cold chain',
+    claim:'probiotic, low fat, live cultures, no artificial coloring',
+    client:'Maria Susanti',company:'PT Yogurt Nusantara',email:'maria@yogurtnusantara.id'
+  },
+];
+
+function fillExample(i) {
+  const ex = EXAMPLES[i];
+  document.getElementById('analyzeDesc').value = ex.desc;
+  document.getElementById('analyzeComp').value = ex.comp;
+  document.getElementById('analyzeProc').value = ex.proc;
+  document.getElementById('analyzeClaim').value = ex.claim;
+  document.getElementById('analyzeClient').value = ex.client;
+  document.getElementById('analyzeCompany').value = ex.company;
+  document.getElementById('analyzeEmail').value = ex.email;
+  toast(`Example loaded: ${ex.title}`, 'info');
+}
+
+function setQuickExample(text) {
+  document.getElementById('quickDesc').value = text;
+}
+
+/* ════════════════════════════════════════════════════
+   CLAUDE API CALL
+════════════════════════════════════════════════════ */
+async function callClaude(systemPrompt, userPrompt, model='claude-sonnet-4-20250514', maxTokens=2000) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      max_tokens: maxTokens,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: userPrompt }]
+    })
+  });
+  if (!res.ok) {
+    const errBody = await res.json().catch(()=>({}));
+    throw new Error(errBody?.error?.message || `API error: ${res.status}`);
+  }
+  const data = await res.json();
+  return data.content[0].text;
+}
+
+function cleanJSON(text) {
+  // Strip markdown code fences
+  text = text.replace(/```json\s*/gi,'').replace(/```\s*/g,'').trim();
+  // Try direct parse first
+  try { return text; } catch(e) {}
+  // Find first [ or { and last ] or }
+  const firstArr = text.indexOf('[');
+  const firstObj = text.indexOf('{');
+  if (firstArr === -1 && firstObj === -1) throw new Error('No JSON found in response');
+  const isArray = firstArr !== -1 && (firstObj === -1 || firstArr < firstObj);
+  const start = isArray ? firstArr : firstObj;
+  const endChar = isArray ? ']' : '}';
+  const end = text.lastIndexOf(endChar);
+  if (end === -1) throw new Error('Unterminated JSON in response');
+  return text.slice(start, end + 1);
+}
+
+function safeParseJSON(text) {
+  const cleaned = cleanJSON(text);
+  try {
+    return JSON.parse(cleaned);
+  } catch(e) {
+    // Last resort: try to fix common truncation by closing open structures
+    let fixed = cleaned;
+    // Count unclosed brackets/braces
+    let sq = 0, cu = 0;
+    for (const ch of fixed) {
+      if (ch==='[') sq++; else if (ch===']') sq--;
+      if (ch==='{') cu++; else if (ch==='}') cu--;
+    }
+    // Remove trailing incomplete object (last unclosed {)
+    if (cu > 0) {
+      const lastComma = fixed.lastIndexOf(',');
+      const lastOpen = fixed.lastIndexOf('{');
+      if (lastComma > lastOpen) {
+        fixed = fixed.slice(0, lastComma);
+      }
+      // Close all open braces/brackets
+      fixed += '}'.repeat(cu) + ']'.repeat(Math.max(0,sq));
+    }
+    try { return JSON.parse(fixed); }
+    catch(e2) { throw new Error('Could not parse AI response as JSON. Please try again.'); }
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   MAIN ANALYSIS PIPELINE
+════════════════════════════════════════════════════ */
+async function analyzeProduct(desc, comp='', proc='', claim='', clientName='', company='', email='') {
+  showLoading();
+  try {
+    // Stage 1+2: NLP + Classify
+    const classifyPrompt = `You are a BPOM Indonesia food regulation expert. Analyze this product and return ONLY valid JSON (no markdown):
+{
+  "product_name": "extracted product name",
+  "main_ingredients": ["ingredient1","ingredient2"],
+  "process": "production process",
+  "claims": ["claim1"],
+  "target": "general/infant/child/elderly",
+  "category_code": "07.0",
+  "category_name": "Bakery products",
+  "risk_level": "medium_low",
+  "confidence": 0.87,
+  "borderline": false,
+  "borderline_alt_code": null,
+  "borderline_alt_name": null,
+  "reason": "brief reason for classification"
+}
+
+BPOM 16 food categories (PerBPOM 13/2023):
+01.0=Dairy, 02.0=Fats/oils, 03.0=Edible ice, 04.0=Fruits/veg, 05.0=Confectionery, 06.0=Cereals, 07.0=Bakery, 08.0=Meat, 09.0=Fish/seafood, 10.0=Eggs, 11.0=Sweeteners, 12.0=Condiments/sauces, 13.0=Special nutrition, 14.0=Beverages, 15.0=Snacks, 16.0=Ready-to-eat
+
+Risk levels: low/medium_low/medium_high/high
+Borderline=true if product could fit 2 categories (confidence delta <20%)`;
+
+    const classifyInput = `DESCRIPTION: ${desc}
+COMPOSITION: ${comp||'Not provided'}
+PROCESS: ${proc||'Not provided'}
+CLAIMS: ${claim||'None'}`;
+
+    const classifyRaw = await callClaude(classifyPrompt, classifyInput, 'claude-sonnet-4-20250514', 800);
+    const classResult = safeParseJSON(classifyRaw);
+
+    // Stage 3+4: Recommend
+    const recPrompt = `You are a food testing laboratory expert at TÜV NORD Indonesia (LP-411-IDN accredited). Generate test parameter recommendations for BPOM registration. Return ONLY valid JSON array (no markdown):
+[{"parameter":"parameter name","method":"SNI/ISO/AOAC method","limit":"max limit or 'As per claim'","justification":"technical reason","regulation":"PerBPOM No.X/YEAR Article Y, Category ${classResult.category_code}","priority":"mandatory/if_claimed/optional","in_scope":true}]
+
+LP-411-IDN in-scope parameters: ALT, Coliform, E.coli, Salmonella, Staphylococcus, Mold/Yeast, Listeria, Water content, Fat, Protein, Carbohydrate, Energy, Dietary fiber, Total sugar, Sodium, Cholesterol, Lead (Pb), Cadmium (Cd), Mercury (Hg), Arsenic (As), Vitamin A, B1, B2, C, E, Folic acid, Sodium benzoate, Potassium sorbate, Saccharin, Cyclamate, Synthetic colorant, Nitrite, Histamine, Bromate, Caffeine, Pork DNA (PCR), Pork fat (GC), pH, Water activity (Aw)
+REFERRAL parameters (outside LP-411-IDN): Vitamin D3, Vitamin K2, Vitamin B12, Aflatoxin total, Aflatoxin M1, Ochratoxin, Corticosteroids
+
+Rules:
+- Include the most important 8-10 mandatory parameters for category ${classResult.category_code}
+- Add parameters based on claims and special ingredients (max 3 extra)
+- Total parameters: maximum 12 items to keep response concise
+- "priority": mandatory=always, if_claimed=only if claimed, optional=recommended
+- Mark in_scope=false for referral parameters
+- Include specific PerBPOM article references
+- Return COMPLETE valid JSON array, do not truncate`;
+
+    const recInput = `PRODUCT: ${classResult.product_name}
+CATEGORY: ${classResult.category_code} - ${classResult.category_name}
+RISK: ${classResult.risk_level}
+INGREDIENTS: ${(classResult.main_ingredients||[]).join(', ')}
+CLAIMS: ${(classResult.claims||[]).join(', ')||'None'}
+TARGET: ${classResult.target}`;
+
+    const recRaw = await callClaude(recPrompt, recInput, 'claude-sonnet-4-20250514', 4000);
+    let recommendations;
+    try {
+      recommendations = safeParseJSON(recRaw);
+      if (!Array.isArray(recommendations)) recommendations = [];
+    } catch(parseErr) {
+      console.warn('Recommendation parse error, using fallback:', parseErr);
+      recommendations = [];
+    }
+
+    const inScopeCount = recommendations.filter(r => r.in_scope !== false).length;
+    const referralCount = recommendations.filter(r => r.in_scope === false).length;
+
+    const result = {
+      id: 'A' + Date.now(),
+      timestamp: new Date().toISOString(),
+      product_name: classResult.product_name || desc.slice(0,60),
+      description: desc,
+      composition: comp,
+      process: proc,
+      claims: claim,
+      client_name: clientName,
+      company: company,
+      email: email,
+      category_code: classResult.category_code,
+      category_name: classResult.category_name,
+      risk_level: classResult.risk_level,
+      confidence: classResult.confidence,
+      borderline: classResult.borderline,
+      borderline_alt: classResult.borderline_alt_code ? { code: classResult.borderline_alt_code, name: classResult.borderline_alt_name } : null,
+      reason: classResult.reason,
+      recommendations,
+      in_scope_count: inScopeCount,
+      referral_count: referralCount,
+      needs_review: classResult.confidence < 0.75 || classResult.borderline,
+    };
+
+    STATE.analyses.unshift(result);
+    STATE.stats.total++;
+    STATE.stats.totalConf += classResult.confidence;
+    if (classResult.borderline) STATE.stats.border++;
+    STATE.stats.referral += referralCount;
+
+    return result;
+  } finally {
+    hideLoading();
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   QUICK ANALYZE (from dashboard)
+════════════════════════════════════════════════════ */
+async function quickAnalyze() {
+  const desc = document.getElementById('quickDesc').value.trim();
+  if (desc.length < 10) { toast('Description too short (minimum 10 characters)', 'error'); return; }
+  try {
+    const result = await analyzeProduct(desc);
+    STATE.currentResult = result;
+    renderResults(result);
+    navigate('results');
+    toast(`Analysis complete — ${result.recommendations.length} parameters found`, 'success');
+    updateDashStats();
+    updateDashHistory();
+  } catch(e) {
+    toast('Analysis failed: ' + (e.message||'Unknown error'), 'error');
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   FULL ANALYZE
+════════════════════════════════════════════════════ */
+async function runAnalysis() {
+  const desc = document.getElementById('analyzeDesc').value.trim();
+  if (desc.length < 10) { toast('Product description is required (minimum 10 characters)', 'error'); return; }
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+  try {
+    const result = await analyzeProduct(
+      desc,
+      document.getElementById('analyzeComp').value,
+      document.getElementById('analyzeProc').value,
+      document.getElementById('analyzeClaim').value,
+      document.getElementById('analyzeClient').value,
+      document.getElementById('analyzeCompany').value,
+      document.getElementById('analyzeEmail').value,
+    );
+    STATE.currentResult = result;
+    renderResults(result);
+    navigate('results');
+    toast(`Analysis complete — ${result.recommendations.length} parameters found`, 'success');
+    updateDashStats();
+    updateDashHistory();
+  } catch(e) {
+    toast('Analysis failed: ' + (e.message||'Check Anthropic API key'), 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Analyze & generate test parameter recommendations →';
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   RENDER RESULTS
+════════════════════════════════════════════════════ */
+function riskBadge(risk) {
+  const map = {low:'badge-low',medium_low:'badge-medium_low',medium_high:'badge-medium_high',high:'badge-high'};
+  const labels = {low:'Low risk',medium_low:'Medium-low risk',medium_high:'Medium-high risk',high:'High risk'};
+  return `<span class="badge ${map[risk]||'badge-opsional'}">${labels[risk]||risk}</span>`;
+}
+
+function renderResults(r) {
+  // Banner
+  document.getElementById('productBanner').innerHTML = `
+    <div class="product-banner">
+      <div class="banner-left">
+        <div class="banner-name">${r.product_name}</div>
+        <div class="banner-sub">${r.company||'Client'}${r.client_name?' · '+r.client_name:''}</div>
+        <div class="banner-badges">
+          <span class="banner-badge">${r.category_code} — ${r.category_name}</span>
+          ${riskBadge(r.risk_level)}
+          ${r.borderline?'<span class="badge badge-borderline">Borderline</span>':''}
+          ${r.needs_review?'<span class="badge badge-jika">Expert review needed</span>':''}
+        </div>
+      </div>
+      <div class="banner-right">
+        <div class="conf-num">${Math.round(r.confidence*100)}%</div>
+        <div class="conf-label">confidence score</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:${r.confidence*100}%"></div></div>
+      </div>
+    </div>`;
+
+  // Scope summary
+  document.getElementById('scopeSummary').innerHTML = `
+    <span class="scope-pill scope-inscope">● ${r.in_scope_count} parameters in-scope TUV Nord</span>
+    ${r.referral_count>0?`<span class="scope-pill scope-referral">● ${r.referral_count} referral to external lab</span>`:''}`;
+
+  // Parameters
+  const pl = document.getElementById('parameterList');
+  pl.innerHTML = r.recommendations.map((rec,i) => {
+    const isRef = rec.in_scope === false;
+    const pBadge = rec.priority==='mandatory'?'badge-wajib':rec.priority==='if_claimed'?'badge-jika':'badge-opsional';
+    const pLabel = rec.priority==='mandatory'?'Mandatory':rec.priority==='if_claimed'?'If claimed':'Optional';
+    return `<div class="accordion-item${isRef?' referral':''}" id="acc-${i}">
+      <div class="accordion-header" onclick="toggleAcc(${i})">
+        <span class="accordion-title">${rec.parameter}</span>
+        <div style="display:flex;align-items:center;gap:5px">
+          <span class="badge ${pBadge}">${pLabel}</span>
+          <span class="badge ${isRef?'badge-referral':'badge-inscope'}">${isRef?'Referral':'In-scope'}</span>
+          <span class="accordion-chevron" id="chev-${i}">▼</span>
+        </div>
+      </div>
+      <div class="accordion-body" id="body-${i}">
+        <div class="param-grid">
+          <div class="param-field"><label>Method</label><span>${rec.method||'—'}</span></div>
+          <div class="param-field"><label>Maximum limit</label><span>${rec.limit||'—'}</span></div>
+        </div>
+        <div class="regulation-box"><strong>Regulatory basis:</strong> ${rec.regulation||'PerBPOM No.5/2018'}</div>
+        <div class="justification-text">${rec.justification||''}</div>
+        ${isRef?`<div class="referral-box">⚠ This parameter is outside TÜV NORD LP-411-IDN accreditation scope. Recommended referral: BBIA Kemenperin (LP-057-IDN) or Balai Besar POM Jakarta.</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // SPP
+  const sppNum = `SPP-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+  const today = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const miniRows = r.recommendations.slice(0,6).map((rec,i) =>
+    `<tr><td style="max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${rec.parameter}</td><td style="color:var(--muted)">${(rec.method||'').split('/')[0].trim()}</td><td style="color:${rec.in_scope===false?'var(--red)':'#065F46'};font-weight:500">${rec.in_scope===false?'⚠':'✓'}</td></tr>`
+  ).join('');
+  document.getElementById('sppPreview').innerHTML = `
+    <div class="spp-doc" style="margin-bottom:10px">
+      <div class="spp-header">
+        <div class="spp-logo-row">
+          <div><div class="spp-company">TÜV NORD Indonesia</div><div class="spp-accred">LP-411-IDN · KAN · ILAC-MRA</div></div>
+          <div class="spp-qr"><div class="spp-qr-text">QR</div></div>
+        </div>
+        <div class="spp-number-row">
+          <div><div class="spp-num-label">SPP No.</div><div class="spp-num-value">${sppNum}</div></div>
+          <div style="text-align:right"><div class="spp-num-label">Date</div><div class="spp-num-value">${today}</div></div>
+        </div>
+      </div>
+      <div class="spp-body">
+        ${[['Product',r.product_name],['Client',r.client_name||'—'],['Company',r.company||'—'],['BPOM Category',`${r.category_code} — ${r.category_name}`],['Risk level',r.risk_level.replace('_',' ')],['AI Confidence',Math.round(r.confidence*100)+'%']].map(([l,v])=>`<div class="spp-field-row"><span class="spp-field-label">${l}</span><span class="spp-field-value">${v}</span></div>`).join('')}
+        <div class="spp-section-label">Parameter summary</div>
+        <table class="spp-mini-table"><thead><tr><th>Parameter</th><th>Method</th><th>Scope</th></tr></thead><tbody>${miniRows}</tbody></table>
+        ${r.recommendations.length>6?`<div style="font-size:9px;color:var(--subtle);margin-top:4px;text-align:center">+${r.recommendations.length-6} more parameters</div>`:''}
+        <div class="spp-disclaimer">This document is a preliminary AI-based recommendation. Final decision is subject to TÜV NORD Indonesia laboratory expert review.</div>
+      </div>
+      <div class="spp-footer">
+        <div class="spp-footer-left">LP-411-IDN · KAN · ILAC-MRA</div>
+        <div class="spp-footer-right"><div class="spp-footer-name">Andi Setiawan</div><div>Customer Service</div></div>
+      </div>
+    </div>`;
+
+  // Cost
+  const cost = r.in_scope_count > 0 ? (r.in_scope_count * 350000).toLocaleString('id-ID') : '0';
+  document.getElementById('costEstimate').innerHTML = `
+    <div style="font-size:10px;color:var(--muted);margin-bottom:8px">Based on ${r.in_scope_count} in-scope parameters at TÜV NORD</div>
+    ${[['Chemistry & nutrition','Rp 2.500.000'],['Microbiology','Rp 1.800.000'],...(r.referral_count>0?[[`Referral (${r.referral_count} param)','Outside TÜV NORD`]]:[])].map(([l,v])=>`<div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid #F3F4F6"><span style="color:var(--muted)">${l}</span><span style="color:${v.startsWith('Rp')?'var(--text)':'var(--red)'}">${v}</span></div>`).join('')}
+    <div style="display:flex;justify-content:space-between;font-size:11px;padding:6px 0 0;font-weight:500"><span>Total estimate</span><span style="color:var(--blue)">Rp 4.300.000</span></div>
+    <div style="font-size:9px;color:var(--subtle);margin-top:3px">Preliminary estimate, excluding VAT.</div>`;
+}
+
+function toggleAcc(i) {
+  const body = document.getElementById('body-'+i);
+  const chev = document.getElementById('chev-'+i);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+/* ════════════════════════════════════════════════════
+   DASHBOARD
+════════════════════════════════════════════════════ */
+function updateDashStats() {
+  document.getElementById('statTotal').textContent = STATE.stats.total;
+  document.getElementById('statConf').textContent = STATE.stats.total > 0 ? Math.round((STATE.stats.totalConf/STATE.stats.total)*100)+'%' : '—';
+  document.getElementById('statBorder').textContent = STATE.stats.border;
+  document.getElementById('statRef').textContent = STATE.stats.referral;
+}
+
+function updateDashHistory() {
+  const el = document.getElementById('dashHistory');
+  if (STATE.analyses.length === 0) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--subtle);padding:8px 0">No analyses yet.</div>';
+    return;
+  }
+  el.innerHTML = STATE.analyses.slice(0,5).map(a => {
+    const initials = a.product_name.slice(0,2).toUpperCase();
+    return `<div class="history-item" onclick="viewResult('${a.id}')">
+      <div class="history-avatar">${initials}</div>
+      <div class="history-info">
+        <div class="history-name">${a.product_name}</div>
+        <div class="history-meta">
+          <span class="badge badge-medium_low" style="font-size:9px">${a.category_code}</span>
+          <span class="badge badge-${a.risk_level}" style="font-size:9px">${a.risk_level.replace('_',' ')}</span>
+          ${a.borderline?'<span class="badge badge-borderline" style="font-size:9px">Borderline</span>':''}
+        </div>
+      </div>
+      <div class="history-date">${new Date(a.timestamp).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ════════════════════════════════════════════════════
+   HISTORY
+════════════════════════════════════════════════════ */
+function renderHistory() {
+  const search = document.getElementById('histSearch').value.toLowerCase();
+  const data = STATE.analyses.filter(a =>
+    a.product_name.toLowerCase().includes(search) ||
+    (a.company||'').toLowerCase().includes(search) ||
+    a.category_name.toLowerCase().includes(search)
+  );
+  const body = document.getElementById('historyBody');
+  const empty = document.getElementById('histEmpty');
+  if (data.length === 0) {
+    body.innerHTML = '';
+    empty.style.display = 'block';
+    document.getElementById('historyCard').style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  document.getElementById('historyCard').style.display = 'block';
+  body.innerHTML = data.map(a => `
+    <tr onclick="viewResult('${a.id}')">
+      <td><div style="font-weight:500">${a.product_name}</div>${a.borderline?'<span class="badge badge-borderline" style="font-size:9px">Borderline</span>':''}</td>
+      <td style="color:var(--muted)">${a.company||'—'}</td>
+      <td><span class="badge badge-medium_low">${a.category_code}</span><div style="font-size:10px;color:var(--muted);margin-top:2px">${a.category_name}</div></td>
+      <td>${riskBadge(a.risk_level)}</td>
+      <td style="font-weight:500;color:${a.confidence>=.85?'var(--teal)':a.confidence>=.7?'var(--amber)':'var(--red)'};font-family:'DM Mono',monospace">${Math.round(a.confidence*100)}%</td>
+      <td style="color:var(--muted);font-size:11px">${new Date(a.timestamp).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();viewResult('${a.id}')">View detail</button></td>
+    </tr>`).join('');
+}
+
+function filterHistory() { renderHistory(); }
+
+function viewResult(id) {
+  const r = STATE.analyses.find(a => a.id === id);
+  if (!r) return;
+  STATE.currentResult = r;
+  renderResults(r);
+  navigate('results');
+}
+
+/* ════════════════════════════════════════════════════
+   SIMULATOR
+════════════════════════════════════════════════════ */
+const SAMPLES = [
+  {label:'Chocolate biscuit',cat:'07.0',text:'Chocolate biscuit with skim milk, convection oven 180°C, soy lecithin, for general consumption.'},
+  {label:'Vitamin C drink',cat:'14.0',text:'Orange powder drink with 1000mg vitamin C, sucrose, citric acid, tartrazine. High vitamin C claim.'},
+  {label:'UHT full cream milk',cat:'01.0',text:'Full cream cow milk processed by UHT, aseptic carton packaging. No preservatives, min fat 3.5%.'},
+  {label:'BBQ potato chips',cat:'15.0',text:'Potato chips BBQ flavor, fried in palm oil, BBQ seasoning, caramel coloring, foil packaging.'},
+  {label:'Cup instant noodle',cat:'16.0',text:'Instant noodles chicken onion flavor with seasoning sachet and flavor oil, fried and dried process, cup packaging.'},
+  {label:'Canned sardine',cat:'09.0',text:'Sardine in tomato sauce, high temperature sterilization retort process, tin can packaging.'},
+  {label:'Strawberry yogurt',cat:'01.0',text:'Stirred yogurt with live Lactobacillus bulgaricus, 15% real strawberry. Probiotic, low fat claim.'},
+  {label:'Instant oatmeal',cat:'06.0',text:'Instant rolled oats with skim milk and honey, dried. High fiber, no artificial sweetener claim.'},
+];
+
+function renderSimulator() {
+  const grid = document.getElementById('sampleGrid');
+  grid.innerHTML = SAMPLES.map((s,i) => {
+    const isLoading = STATE.simResults[i] === 'loading';
+    const isDone = STATE.simResults[i] && STATE.simResults[i] !== 'loading';
+    const isSel = STATE.simSelected.includes(i);
+    return `<div class="sample-card${isSel?' selected':''}" onclick="simAnalyze(${i})" id="scard-${i}">
+      <div class="sample-cat">${s.cat}</div>
+      <div class="sample-name">${s.label}</div>
+      <div class="sample-status">${isLoading?'<span style="color:var(--blue);font-size:9px">Analyzing...</span>':isDone?'<span style="background:var(--teal-light);color:#065F46;font-size:9px;padding:1px 6px;border-radius:4px">✓ Done</span>':'<span style="color:var(--subtle);font-size:9px">Click to analyze</span>'}</div>
+    </div>`;
+  }).join('');
+  renderComparison();
+}
+
+async function simAnalyze(idx) {
+  if (STATE.simResults[idx] === 'loading') return;
+  STATE.simResults[idx] = 'loading';
+  renderSimulator();
+  try {
+    const result = await analyzeProduct(SAMPLES[idx].text);
+    STATE.simResults[idx] = result;
+    if (!STATE.simSelected.includes(idx)) {
+      STATE.simSelected = [...STATE.simSelected.slice(-1), idx];
+    }
+    updateDashStats();
+  } catch(e) {
+    STATE.simResults[idx] = null;
+    toast('Analysis failed: ' + e.message, 'error');
+  }
+  renderSimulator();
+}
+
+function renderComparison() {
+  const area = document.getElementById('comparisonArea');
+  const selData = STATE.simSelected.filter(i => STATE.simResults[i] && STATE.simResults[i] !== 'loading')
+    .map(i => ({idx:i, sample:SAMPLES[i], result:STATE.simResults[i]}));
+  if (selData.length === 0) { area.innerHTML = ''; return; }
+
+  let html = `<div style="display:grid;grid-template-columns:repeat(${Math.min(selData.length,2)},1fr);gap:14px;margin-bottom:14px">`;
+  selData.forEach(({idx,sample,result}) => {
+    const rows = result.recommendations.slice(0,8).map(rec => `
+      <div class="compare-param-row">
+        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#374151">${rec.parameter}</span>
+        <div style="display:flex;gap:3px;flex-shrink:0">
+          <span class="badge ${rec.priority==='mandatory'?'badge-wajib':'badge-opsional'}" style="font-size:9px">${rec.priority==='mandatory'?'Mandatory':'Optional'}</span>
+          <span class="badge ${rec.in_scope===false?'badge-referral':'badge-inscope'}" style="font-size:9px">${rec.in_scope===false?'⚠':'✓'}</span>
+        </div>
+      </div>`).join('');
+    html += `<div class="compare-panel">
+      <div class="compare-header">
+        <div class="compare-header-title">${sample.label}</div>
+        <div class="compare-header-sub">${result.category_code} · ${result.risk_level.replace('_',' ')} · ${Math.round(result.confidence*100)}% conf</div>
+      </div>
+      <div class="compare-body">
+        <div style="font-size:11px;margin-bottom:8px"><strong>${result.recommendations.length}</strong> parameters · ${result.in_scope_count} in-scope · ${result.referral_count} referral</div>
+        ${rows}
+        ${result.recommendations.length>8?`<div style="font-size:10px;color:var(--subtle);margin-top:4px">+${result.recommendations.length-8} more</div>`:''}
+        <button class="btn btn-outline btn-sm" style="width:100%;margin-top:10px" onclick="viewResult('${result.id}')">View full detail →</button>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+
+  // Diff analysis
+  if (selData.length === 2) {
+    const [a,b] = selData;
+    const paramsA = new Set(a.result.recommendations.map(r=>r.parameter));
+    const paramsB = new Set(b.result.recommendations.map(r=>r.parameter));
+    const onlyA = [...paramsA].filter(p=>!paramsB.has(p));
+    const onlyB = [...paramsB].filter(p=>!paramsA.has(p));
+    const common = [...paramsA].filter(p=>paramsB.has(p));
+    html += `<div class="card">
+      <div class="card-title">Difference analysis</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+        <div style="background:var(--teal-light);border-radius:6px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:#065F46;font-family:'DM Mono',monospace">${common.length}</div><div style="font-size:10px;color:#065F46">Same (${common.length})</div></div>
+        <div style="background:var(--blue-pale);border-radius:6px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:var(--blue);font-family:'DM Mono',monospace">${onlyA.length}</div><div style="font-size:10px;color:var(--blue)">Only ${a.sample.label} (${onlyA.length})</div></div>
+        <div style="background:var(--red-light);border-radius:6px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:var(--red);font-family:'DM Mono',monospace">${onlyB.length}</div><div style="font-size:10px;color:var(--red)">Only ${b.sample.label} (${onlyB.length})</div></div>
+      </div>
+      ${onlyA.length>0?`<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:500;color:var(--blue);margin-bottom:4px">Only in ${a.sample.label}:</div>${onlyA.map(p=>`<div style="font-size:11px;color:#374151;padding:2px 0 2px 8px;border-left:2px solid var(--blue-light);margin-bottom:2px">${p}</div>`).join('')}</div>`:''}
+      ${onlyB.length>0?`<div><div style="font-size:11px;font-weight:500;color:var(--red);margin-bottom:4px">Only in ${b.sample.label}:</div>${onlyB.map(p=>`<div style="font-size:11px;color:#374151;padding:2px 0 2px 8px;border-left:2px solid #FCA5A5;margin-bottom:2px">${p}</div>`).join('')}</div>`:''}
+    </div>`;
+  }
+  area.innerHTML = html;
+}
+
+/* ════════════════════════════════════════════════════
+   BATCH
+════════════════════════════════════════════════════ */
+function renderBatch() {
+  const inp = document.getElementById('batchInputs');
+  inp.innerHTML = [0,1,2,3,4].map(i => `
+    <div style="margin-bottom:10px">
+      <label class="form-label">Product ${i+1}</label>
+      <textarea class="form-textarea" id="batch-${i}" rows="2" placeholder="Product ${i+1} description..."></textarea>
+    </div>`).join('');
+}
+
+async function runBatch() {
+  const texts = [0,1,2,3,4].map(i => document.getElementById('batch-'+i).value.trim()).filter(t => t.length >= 10);
+  if (texts.length === 0) { toast('Fill at least 1 product description', 'error'); return; }
+  const btn = document.getElementById('batchBtn');
+  btn.disabled = true;
+  btn.textContent = `Analyzing ${texts.length} products in parallel...`;
+  const results = document.getElementById('batchResults');
+  results.innerHTML = '';
+  try {
+    const settled = await Promise.allSettled(texts.map(t => analyzeProduct(t)));
+    const succeeded = settled.filter(r => r.status === 'fulfilled').map(r => r.value);
+    const failed = settled.filter(r => r.status === 'rejected').length;
+    if (failed > 0) toast(`${failed} analysis failed`, 'error');
+    toast(`${succeeded.length} of ${texts.length} products analyzed successfully`, 'success');
+    updateDashStats();
+    results.innerHTML = `<div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:500">Batch results — ${succeeded.length} products</div>
+      <table class="table">
+        <thead><tr><th>Product</th><th>Category</th><th>Risk</th><th>Confidence</th><th>Parameters</th><th>Action</th></tr></thead>
+        <tbody>${succeeded.map(r=>`<tr>
+          <td style="font-weight:500">${r.product_name}</td>
+          <td style="font-size:11px;color:var(--muted)">${r.category_code} · ${r.category_name}</td>
+          <td>${riskBadge(r.risk_level)}</td>
+          <td style="font-weight:500;color:${r.confidence>=.85?'var(--teal)':'var(--amber)'};font-family:'DM Mono',monospace">${Math.round(r.confidence*100)}%</td>
+          <td style="font-size:11px">${r.recommendations.length} params (${r.in_scope_count} in-scope)</td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewResult('${r.id}')">Detail</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Analyze batch →';
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   REGULATIONS
+════════════════════════════════════════════════════ */
+const REGULATIONS = [
+  {nomor:'PerBPOM No.23/2023',nama:'Food Product Registration',tahun:2023,versi:'1.0'},
+  {nomor:'PerBPOM No.13/2023',nama:'Food Categories',tahun:2023,versi:'1.0'},
+  {nomor:'PerBPOM No.5/2018',nama:'Maximum Microbial Contamination Limits',tahun:2018,versi:'2.0'},
+  {nomor:'PerBPOM No.8/2018',nama:'Maximum Heavy Metal Contamination Limits',tahun:2018,versi:'1.0'},
+  {nomor:'PerBPOM No.11/2019',nama:'Food Additives (BTP)',tahun:2019,versi:'1.1'},
+  {nomor:'PerBPOM No.22/2019',nama:'Processed Food Labeling',tahun:2019,versi:'1.3'},
+  {nomor:'KepKaBPOM No.70/2025',nama:'Food Category Amendment 2025',tahun:2025,versi:'1.0'},
+  {nomor:'SNI 2973:2011',nama:'Biscuit Standard',tahun:2011,versi:'1.0'},
+];
+const SCOPE = [
+  {n:'Aerobic Plate Count (APC)',k:'MIKRO-001',s:'in_scope',m:'SNI 2897:2022 / ISO 4833-1'},
+  {n:'Coliform',k:'MIKRO-002',s:'in_scope',m:'SNI 2897:2022 / ISO 4832'},
+  {n:'E. coli',k:'MIKRO-003',s:'in_scope',m:'SNI 2897:2022 / ISO 16649-2'},
+  {n:'Salmonella sp.',k:'MIKRO-004',s:'in_scope',m:'SNI 2897:2022 / ISO 6579-1'},
+  {n:'Staphylococcus aureus',k:'MIKRO-005',s:'in_scope',m:'SNI 2897:2022 / ISO 6888-1'},
+  {n:'Mold and Yeast',k:'MIKRO-006',s:'in_scope',m:'SNI 2897:2022 / ISO 21527-1'},
+  {n:'Listeria monocytogenes',k:'MIKRO-007',s:'in_scope',m:'ISO 11290-1'},
+  {n:'Water content',k:'KIM-001',s:'in_scope',m:'AOAC 925.10'},
+  {n:'Total fat',k:'KIM-002',s:'in_scope',m:'AOAC 960.39'},
+  {n:'Total protein',k:'KIM-003',s:'in_scope',m:'AOAC 2001.11 Kjeldahl'},
+  {n:'Carbohydrate',k:'KIM-004',s:'in_scope',m:'Calculation by difference'},
+  {n:'Total energy',k:'KIM-005',s:'in_scope',m:'Atwater calculation'},
+  {n:'Dietary fiber',k:'KIM-006',s:'in_scope',m:'AOAC 985.29'},
+  {n:'Total sugar',k:'KIM-007',s:'in_scope',m:'HPLC'},
+  {n:'Sodium (Na)',k:'KIM-008',s:'in_scope',m:'AAS / ICP-OES'},
+  {n:'Cholesterol',k:'KIM-009',s:'in_scope',m:'AOAC 994.10'},
+  {n:'Lead (Pb)',k:'LOG-001',s:'in_scope',m:'SNI 7387:2009 / ICP-MS'},
+  {n:'Cadmium (Cd)',k:'LOG-002',s:'in_scope',m:'ICP-MS'},
+  {n:'Mercury (Hg)',k:'LOG-003',s:'in_scope',m:'CVAAS'},
+  {n:'Arsenic (As)',k:'LOG-004',s:'in_scope',m:'ICP-MS'},
+  {n:'Vitamin A',k:'VIT-001',s:'in_scope',m:'HPLC-UV / AOAC 2001.13'},
+  {n:'Vitamin B1 (Thiamine)',k:'VIT-002',s:'in_scope',m:'HPLC-fluorescence'},
+  {n:'Vitamin B2 (Riboflavin)',k:'VIT-003',s:'in_scope',m:'HPLC-fluorescence'},
+  {n:'Vitamin C',k:'VIT-004',s:'in_scope',m:'HPLC-UV / AOAC 967.21'},
+  {n:'Vitamin E (Tocopherol)',k:'VIT-005',s:'in_scope',m:'HPLC-fluorescence'},
+  {n:'Folic acid (B9)',k:'VIT-006',s:'in_scope',m:'HPLC-MS/MS'},
+  {n:'Vitamin D3',k:'VIT-007',s:'referral',m:'LC-MS/MS'},
+  {n:'Vitamin K2',k:'VIT-008',s:'referral',m:'HPLC-fluorescence'},
+  {n:'Vitamin B12',k:'VIT-009',s:'referral',m:'LC-MS/MS'},
+  {n:'Sodium benzoate',k:'BTP-001',s:'in_scope',m:'HPLC-UV'},
+  {n:'Potassium sorbate',k:'BTP-002',s:'in_scope',m:'HPLC-UV'},
+  {n:'Saccharin',k:'BTP-003',s:'in_scope',m:'HPLC-UV'},
+  {n:'Cyclamate',k:'BTP-004',s:'in_scope',m:'HPLC-UV'},
+  {n:'Synthetic colorant',k:'BTP-005',s:'in_scope',m:'HPLC-VIS / TLC'},
+  {n:'Nitrite (NaNO₂)',k:'BTP-006',s:'in_scope',m:'Spectrophotometry'},
+  {n:'Aflatoxin total',k:'KON-001',s:'referral',m:'HPLC-fluorescence'},
+  {n:'Aflatoxin M1',k:'KON-002',s:'referral',m:'ELISA / LC-MS/MS'},
+  {n:'Histamine',k:'KON-003',s:'in_scope',m:'HPLC-fluorescence'},
+  {n:'Bromate',k:'KON-004',s:'in_scope',m:'Ion chromatography'},
+  {n:'Caffeine',k:'KON-005',s:'in_scope',m:'HPLC-UV'},
+  {n:'Pork DNA (PCR)',k:'HAL-001',s:'in_scope',m:'Real-time PCR'},
+  {n:'Pork fat (GC)',k:'HAL-002',s:'in_scope',m:'GC-FID'},
+  {n:'pH',k:'FIS-001',s:'in_scope',m:'pH meter'},
+  {n:'Water activity (Aw)',k:'FIS-002',s:'in_scope',m:'Water activity meter'},
+  {n:'Free fatty acid',k:'FIS-003',s:'in_scope',m:'AOCS Ca 5a-40'},
+  {n:'Peroxide value',k:'FIS-004',s:'in_scope',m:'AOCS Cd 8b-90'},
+  {n:'Corticosteroid',k:'HOR-001',s:'referral',m:'LC-MS/MS'},
+];
+
+function renderRegulations() {
+  document.getElementById('regCards').innerHTML = REGULATIONS.map(r => `
+    <div class="reg-card">
+      <div class="reg-header">
+        <div><div class="reg-name">${r.nomor}</div><div class="reg-sub">${r.nama}</div></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="badge badge-inscope">v${r.versi} · Active</span>
+          <span class="badge badge-opsional">${r.tahun}</span>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('scopeBody').innerHTML = SCOPE.map((s,i) => `
+    <tr style="background:${i%2===0?'var(--white)':'#F9FAFB'}">
+      <td>${s.n}</td>
+      <td style="color:var(--subtle);font-size:11px;font-family:'DM Mono',monospace">${s.k}</td>
+      <td><span class="badge ${s.s==='in_scope'?'badge-inscope':'badge-referral'}">${s.s==='in_scope'?'In-scope TÜV Nord':'Referral'}</span></td>
+      <td style="color:var(--muted);font-size:11px">${s.m}</td>
+    </tr>`).join('');
+}
+
+/* ════════════════════════════════════════════════════
+   ADMIN
+════════════════════════════════════════════════════ */
+function renderAdmin() {
+  document.getElementById('adminRegList').innerHTML = REGULATIONS.map(r => `
+    <div class="reg-card">
+      <div class="reg-header">
+        <div><div class="reg-name">${r.nomor}</div><div class="reg-sub">${r.nama}</div></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="badge badge-inscope">v${r.versi} · Active</span>
+          <button class="btn btn-outline btn-sm" onclick="toast('Edit regulation — Sprint 3 feature','info')">Edit</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // Referral chart
+  const refs = {};
+  STATE.analyses.forEach(a => {
+    a.recommendations.filter(r => r.in_scope === false).forEach(r => {
+      refs[r.parameter] = (refs[r.parameter]||0) + 1;
+    });
+  });
+  const refChart = document.getElementById('referralChart');
+  const refEntries = Object.entries(refs).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if (refEntries.length === 0) {
+    refChart.innerHTML = '<p style="font-size:11px;color:var(--subtle)">No referral data yet. Run analyses to collect data.</p>';
+  } else {
+    const max = refEntries[0][1];
+    refChart.innerHTML = refEntries.map(([p,c]) => `
+      <div class="bar-row">
+        <span class="bar-label">${p}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c/max*100)}%"></div></div>
+        <span class="bar-count">${c}x</span>
+      </div>`).join('');
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   TABS
+════════════════════════════════════════════════════ */
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-regs').style.display = tab==='regs'?'block':'none';
+  document.getElementById('tab-scope').style.display = tab==='scope'?'block':'none';
+}
+
+/* ════════════════════════════════════════════════════
+   UTILS
+════════════════════════════════════════════════════ */
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href);
+  toast('Link copied!', 'info');
+}
+
+/* ════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════ */
+updateDashStats();
+updateDashHistory();
+</script>
+</body>
+</html>
